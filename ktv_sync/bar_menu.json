@@ -1,0 +1,505 @@
+{
+  "title": "大猿的小屋深夜 Bar",
+  "subtitle": "自家吧台 · 不对外营业",
+  "categories": [
+    {
+      "id": "gin",
+      "name": "金酒",
+      "english": "GIN"
+    },
+    {
+      "id": "tequila",
+      "name": "龙舌兰",
+      "english": "TEQUILA"
+    },
+    {
+      "id": "mixed",
+      "name": "混饮",
+      "english": "MIXED"
+    },
+    {
+      "id": "rum",
+      "name": "朗姆",
+      "english": "RUM"
+    },
+    {
+      "id": "whisky",
+      "name": "威士忌",
+      "english": "WHISKY"
+    },
+    {
+      "id": "vodka",
+      "name": "伏特加",
+      "english": "VODKA"
+    }
+  ],
+  "drinks": [
+    {
+      "id": "gin-tonic",
+      "number": "01",
+      "category": "gin",
+      "name": "金汤力",
+      "english": "Gin & Tonic",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "金酒",
+          "amount": "50 ml"
+        },
+        {
+          "name": "汤力水",
+          "amount": "150 ml"
+        },
+        {
+          "name": "青柠",
+          "amount": "1 角"
+        }
+      ]
+    },
+    {
+      "id": "gin-fizz",
+      "number": "02",
+      "category": "gin",
+      "name": "金菲士",
+      "english": "Gin Fizz",
+      "glass": "高球杯",
+      "ice": "少冰",
+      "ingredients": [
+        {
+          "name": "金酒",
+          "amount": "45 ml"
+        },
+        {
+          "name": "柠檬汁",
+          "amount": "30 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "20 ml"
+        },
+        {
+          "name": "苏打水",
+          "amount": "60 ml"
+        }
+      ]
+    },
+    {
+      "id": "bees-knees",
+      "number": "03",
+      "category": "gin",
+      "name": "蜂之膝",
+      "english": "Bee’s Knees",
+      "glass": "鸡尾酒杯",
+      "ice": "不加冰",
+      "ingredients": [
+        {
+          "name": "金酒",
+          "amount": "50 ml"
+        },
+        {
+          "name": "柠檬汁",
+          "amount": "22 ml"
+        },
+        {
+          "name": "蜂蜜糖浆",
+          "amount": "22 ml"
+        }
+      ]
+    },
+    {
+      "id": "tommys-margarita",
+      "number": "04",
+      "category": "tequila",
+      "name": "玛格丽特",
+      "english": "Tommy’s Margarita",
+      "glass": "古典杯",
+      "ice": "大冰块",
+      "ingredients": [
+        {
+          "name": "龙舌兰",
+          "amount": "60 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "30 ml"
+        },
+        {
+          "name": "龙舌兰糖浆",
+          "amount": "15 ml"
+        },
+        {
+          "name": "盐边",
+          "amount": "半圈"
+        }
+      ]
+    },
+    {
+      "id": "paloma",
+      "number": "05",
+      "category": "tequila",
+      "name": "帕洛玛",
+      "english": "Paloma",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "龙舌兰",
+          "amount": "50 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "15 ml"
+        },
+        {
+          "name": "西柚汽水",
+          "amount": "120 ml"
+        },
+        {
+          "name": "盐",
+          "amount": "一小撮"
+        }
+      ]
+    },
+    {
+      "id": "tequila-sunrise",
+      "number": "06",
+      "category": "tequila",
+      "name": "龙舌兰日出",
+      "english": "Tequila Sunrise",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "龙舌兰",
+          "amount": "45 ml"
+        },
+        {
+          "name": "橙汁",
+          "amount": "90 ml"
+        },
+        {
+          "name": "红石榴糖浆",
+          "amount": "15 ml"
+        }
+      ]
+    },
+    {
+      "id": "long-island-iced-tea",
+      "number": "07",
+      "category": "mixed",
+      "name": "长岛冰茶",
+      "english": "Long Island Iced Tea",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "金酒",
+          "amount": "15 ml"
+        },
+        {
+          "name": "龙舌兰",
+          "amount": "15 ml"
+        },
+        {
+          "name": "白朗姆",
+          "amount": "15 ml"
+        },
+        {
+          "name": "伏特加",
+          "amount": "15 ml"
+        },
+        {
+          "name": "橙酒",
+          "amount": "15 ml"
+        },
+        {
+          "name": "柠檬汁",
+          "amount": "25 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "15 ml"
+        },
+        {
+          "name": "可乐",
+          "amount": "约 40 ml"
+        }
+      ]
+    },
+    {
+      "id": "mojito",
+      "number": "08",
+      "category": "rum",
+      "name": "莫吉托",
+      "english": "Mojito",
+      "glass": "高球杯",
+      "ice": "碎冰",
+      "ingredients": [
+        {
+          "name": "白朗姆",
+          "amount": "45 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "20 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "20 ml"
+        },
+        {
+          "name": "苏打水",
+          "amount": "60 ml"
+        },
+        {
+          "name": "薄荷叶",
+          "amount": "8 片"
+        }
+      ]
+    },
+    {
+      "id": "daiquiri",
+      "number": "09",
+      "category": "rum",
+      "name": "大吉利",
+      "english": "Daiquiri",
+      "glass": "鸡尾酒杯",
+      "ice": "不加冰",
+      "ingredients": [
+        {
+          "name": "白朗姆",
+          "amount": "60 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "25 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "15 ml"
+        }
+      ]
+    },
+    {
+      "id": "cuba-libre",
+      "number": "10",
+      "category": "rum",
+      "name": "自由古巴",
+      "english": "Cuba Libre",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "朗姆",
+          "amount": "50 ml"
+        },
+        {
+          "name": "可乐",
+          "amount": "120 ml"
+        },
+        {
+          "name": "青柠",
+          "amount": "1/4 个"
+        }
+      ]
+    },
+    {
+      "id": "pina-colada",
+      "number": "11",
+      "category": "rum",
+      "name": "椰林飘香",
+      "english": "Piña Colada",
+      "glass": "飓风杯",
+      "ice": "碎冰",
+      "ingredients": [
+        {
+          "name": "白朗姆",
+          "amount": "50 ml"
+        },
+        {
+          "name": "菠萝汁",
+          "amount": "90 ml"
+        },
+        {
+          "name": "椰浆",
+          "amount": "30 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "10 ml"
+        }
+      ]
+    },
+    {
+      "id": "whisky-highball",
+      "number": "12",
+      "category": "whisky",
+      "name": "威士忌嗨棒",
+      "english": "Highball",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "威士忌",
+          "amount": "45 ml"
+        },
+        {
+          "name": "苏打水",
+          "amount": "135 ml"
+        },
+        {
+          "name": "柠檬皮",
+          "amount": "1 条"
+        }
+      ]
+    },
+    {
+      "id": "whisky-sour",
+      "number": "13",
+      "category": "whisky",
+      "name": "威士忌酸",
+      "english": "Whisky Sour",
+      "glass": "古典杯",
+      "ice": "大冰块",
+      "ingredients": [
+        {
+          "name": "威士忌",
+          "amount": "50 ml"
+        },
+        {
+          "name": "柠檬汁",
+          "amount": "25 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "20 ml"
+        },
+        {
+          "name": "蛋清",
+          "amount": "25 ml",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "old-fashioned",
+      "number": "14",
+      "category": "whisky",
+      "name": "古典鸡尾酒",
+      "english": "Old Fashioned",
+      "glass": "古典杯",
+      "ice": "大冰块",
+      "ingredients": [
+        {
+          "name": "波本 / 威士忌",
+          "amount": "60 ml"
+        },
+        {
+          "name": "糖浆",
+          "amount": "7.5 ml"
+        },
+        {
+          "name": "苦精",
+          "amount": "2 dash ≈ 1.5 ml"
+        },
+        {
+          "name": "橙皮",
+          "amount": "1 片"
+        }
+      ]
+    },
+    {
+      "id": "screwdriver",
+      "number": "15",
+      "category": "vodka",
+      "name": "螺丝刀",
+      "english": "Screwdriver",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "伏特加",
+          "amount": "45 ml"
+        },
+        {
+          "name": "橙汁",
+          "amount": "120 ml"
+        },
+        {
+          "name": "橙片",
+          "amount": "1 片"
+        }
+      ]
+    },
+    {
+      "id": "vodka-tonic",
+      "number": "16",
+      "category": "vodka",
+      "name": "伏特加汤力",
+      "english": "Vodka Tonic",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "伏特加",
+          "amount": "50 ml"
+        },
+        {
+          "name": "汤力水",
+          "amount": "125 ml"
+        },
+        {
+          "name": "青柠",
+          "amount": "1 角"
+        }
+      ]
+    },
+    {
+      "id": "vodka-soda",
+      "number": "17",
+      "category": "vodka",
+      "name": "伏特加苏打",
+      "english": "Vodka Soda",
+      "glass": "高球杯",
+      "ice": "满冰",
+      "ingredients": [
+        {
+          "name": "伏特加",
+          "amount": "50 ml"
+        },
+        {
+          "name": "苏打水",
+          "amount": "125 ml"
+        },
+        {
+          "name": "青柠",
+          "amount": "1 角"
+        }
+      ]
+    },
+    {
+      "id": "kamikaze",
+      "number": "18",
+      "category": "vodka",
+      "name": "神风",
+      "english": "Kamikaze",
+      "glass": "鸡尾酒杯",
+      "ice": "不加冰",
+      "ingredients": [
+        {
+          "name": "伏特加",
+          "amount": "45 ml"
+        },
+        {
+          "name": "橙酒",
+          "amount": "22.5 ml"
+        },
+        {
+          "name": "青柠汁",
+          "amount": "22.5 ml"
+        }
+      ]
+    }
+  ]
+}

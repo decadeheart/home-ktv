@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="color-scheme" content="light">
+  <meta name="ktv-base-path" content="__KTV_BASE_PATH__">
+  <title>大猿的小屋深夜 Bar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234b282b'/%3E%3Cpath d='M10 11h20L20 23V32m-6 0h12' stroke='%23f3efe4' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="__KTV_BASE_PATH__/bar/bar.css">
+  <link rel="stylesheet" href="__KTV_BASE_PATH__/bar-alerts.css">
+  <script src="__KTV_BASE_PATH__/bar-alerts.js" defer></script>
+  <script src="__KTV_BASE_PATH__/bar/bar.js" defer></script>
+</head>
+<body data-page="menu">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="bar-brand" href="__KTV_BASE_PATH__/bar/" aria-label="深夜 Bar 酒单">
+      <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M3 4h26L16 19v13M9 32h14M6 8h20"/></svg>
+      <span>大猿的小屋<small>THE LATE NIGHT BAR</small></span>
+    </a>
+    <nav class="header-links" aria-label="页面导航">
+      <a class="quiet-link ktv-return" href="__KTV_BASE_PATH__/">返回 KTV <span aria-hidden="true">↗</span></a>
+      <a id="adminLink" class="quiet-link" href="__KTV_BASE_PATH__/bar/admin/" hidden>吧台管理</a>
+      <button id="myOrdersOpen" class="quiet-button" type="button">我的点单</button>
+      <button id="accountOpen" class="account-button" type="button" aria-controls="accountDialog">登录</button>
+    </nav>
+  </header>  <main id="main">
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-meta"><span>PRIVATE HOME BAR</span><span>MENU · VOL. Ⅰ</span></div>
+      <div class="hero-title"><p>大猿的小屋</p><h1 id="pageTitle">深夜 <em>Bar</em></h1></div>
+      <p class="hero-intro">歌唱到一半，来杯喜欢的。<br class="mobile-break">选好口味，把这一杯交给吧台。</p>
+      <div class="hero-seal" aria-hidden="true"><span>自家吧台</span><small>DRINK SLOW</small><i>夜</i></div>
+    </section>
+    <div class="menu-layout">
+      <section class="menu-section" aria-labelledby="menuTitle">
+        <div class="section-heading"><div><span class="eyebrow">THE DRINKS</span><h2 id="menuTitle">今晚喝什么</h2></div><span id="menuCount" class="section-caption">正在准备酒单…</span></div>
+        <div class="random-invitation">
+          <div class="random-invitation-copy"><span class="eyebrow">A LITTLE SERENDIPITY</span><p>不知道选什么？<span>让转盘替你挑一杯。</span></p></div>
+          <button id="randomOpen" class="random-open" type="button" aria-label="不知道选什么？随机选一杯" aria-haspopup="dialog" aria-controls="randomDialog" disabled>
+            <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="2"/><path d="M14 4v8m0 4v8M4 14h8m4 0h8M7 7l5.5 5.5m3 3L21 21M7 21l5.5-5.5m3-3L21 7"/></svg><span>随机选一杯</span>
+          </button>
+        </div>
+        <div id="categories" class="category-tabs" role="group" aria-label="酒单分类"></div>
+        <div id="menuStatus" class="empty-card" role="status"><span class="loading-mark" aria-hidden="true"></span>正在翻开酒单…</div>
+        <div id="menuGrid" class="drink-grid"></div>
+        <button id="menuRetry" class="secondary-button" type="button" hidden>重新加载酒单</button>
+      </section>
+      <aside id="cartPanel" class="cart-panel" aria-labelledby="cartTitle" tabindex="-1">
+        <div class="cart-heading"><span class="eyebrow">YOUR ORDER</span><span class="cart-ornament" aria-hidden="true">✦</span></div>
+        <h2 id="cartTitle">你的这一轮</h2>
+        <p class="cart-caption">配方按酒单制作，有偏好可以备注。</p>
+        <div id="cartItems" class="cart-items"></div>
+        <label class="note-label" for="orderNote">给吧台留句话 <span>选填</span></label>
+        <p id="orderNoteTip" class="note-tip">喝不了太多酒？备注『少酒』，秒变清爽小饮料。少酒仍含酒精。</p>
+        <textarea id="orderNote" rows="3" maxlength="160" placeholder="例如：哪杯少甜、不要蛋清…" aria-describedby="orderNoteTip noteCount"></textarea>
+        <div id="noteCount" class="note-count">0 / 160</div>
+        <p id="cartLimit" class="cart-limit">每款最多 6 杯，每单最多 12 杯。</p>
+        <p id="orderStatus" class="status-message" role="status" aria-live="polite"></p>
+        <button id="reviewOrder" class="primary-button" type="button" disabled>先挑一杯喜欢的</button>
+        <p id="cartLoginHint" class="login-hint">使用 Google 账号登录后提交点单。</p>
+        <button id="cartOrdersOpen" class="text-button" type="button">查看我的点单 →</button>
+      </aside>
+    </div>
+  </main>
+  <div id="mobileCartDock" class="mobile-cart-dock" hidden><div><strong id="dockCount">已选 0 杯</strong><span>查看清单与备注</span></div><button id="cartJump" class="primary-button" type="button">查看点单 <span aria-hidden="true">↑</span></button></div>
+  <dialog id="randomDialog" class="modal random-modal" aria-labelledby="randomTitle" aria-describedby="randomHint">
+    <div class="modal-heading"><div><span class="eyebrow">LET THE NIGHT DECIDE</span><h2 id="randomTitle">今晚的幸运一杯</h2></div><button type="button" class="close-button" data-close="randomDialog" aria-label="关闭随机选酒">×</button></div>
+    <p id="randomHint" class="random-hint">从全部酒单中随机选一杯。</p>
+    <div class="roulette-layout">
+      <div class="roulette-stage" aria-hidden="true">
+        <div class="roulette-pointer"></div>
+        <div id="wheelRotor" class="roulette-rotor"></div>
+        <div class="roulette-hub"><svg viewBox="0 0 32 36"><path d="M3 4h26L16 19v13M9 32h14M6 8h20"/></svg></div>
+      </div>
+      <div class="random-result-panel">
+        <p id="randomStatus" class="random-status" role="status" aria-live="polite" aria-atomic="true">一杯小惊喜，即将揭晓。</p>
+        <div id="randomResult" class="random-result" hidden></div>
+        <div class="random-actions"><button id="randomSpin" class="secondary-button" type="button">再转一次</button><button id="randomAdd" class="primary-button" type="button" hidden>就选这杯 · 加入点单</button></div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle">
+    <div class="modal-heading"><div><span class="eyebrow">ONE LAST LOOK</span><h2 id="confirmTitle">确认这一轮</h2></div><button type="button" class="close-button" data-close="confirmDialog" aria-label="关闭点单确认">×</button></div>
+    <div id="confirmItems" class="confirm-items"></div><p id="confirmNote" class="confirm-note" hidden></p>
+    <p id="confirmStatus" class="status-message" role="status" aria-live="polite"></p>
+    <div class="modal-actions"><button id="confirmBack" class="secondary-button" type="button">再看看酒单</button><button id="submitOrder" class="primary-button" type="button">确认提交</button></div>
+  </dialog>
+  <dialog id="ordersDialog" class="modal orders-modal" aria-labelledby="ordersTitle">
+    <div class="modal-heading"><div><span class="eyebrow">JUST FOR YOU</span><h2 id="ordersTitle">我的点单</h2></div><button type="button" class="close-button" data-close="ordersDialog" aria-label="关闭我的点单">×</button></div>
+    <div class="orders-toolbar"><p>只显示当前账号的点单记录。</p><button id="ordersRefresh" class="text-button" type="button">刷新</button></div>
+    <p id="ordersStatus" class="status-message" role="status" aria-live="polite"></p>
+    <div id="ordersList" class="orders-list"></div>
+    <button id="ordersMore" class="secondary-button more-button" type="button" hidden>加载更早的点单</button>
+  </dialog>
+  <footer class="site-footer"><span>自家吧台 · 不对外营业</span><span>慢慢喝，尽兴唱。</span></footer>
+  <dialog id="accountDialog" class="modal account-modal" aria-labelledby="accountTitle">
+    <div class="modal-heading"><div><span class="eyebrow">YOUR SEAT AT THE BAR</span><h2 id="accountTitle">登录后，点一杯喜欢的</h2></div><button type="button" class="close-button" data-close="accountDialog" aria-label="关闭登录窗口">×</button></div>
+    <p id="accountDescription">与 KTV 共用 Google 登录，酒单无需登录即可查看。</p>
+    <p id="accountIdentity" class="account-identity" hidden></p>
+    <div id="googleButton" class="google-button"></div>
+    <button id="loginPrepare" type="button" class="primary-button">准备 Google 登录</button>
+    <button id="logoutButton" type="button" class="secondary-button" hidden>退出登录</button>
+    <p id="accountStatus" class="status-message" role="status" aria-live="polite"></p>
+    <a class="privacy-link" href="__KTV_BASE_PATH__/privacy.html" target="_blank" rel="noopener">隐私与数据说明 ↗</a>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+

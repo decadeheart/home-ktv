@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="color-scheme" content="light">
+  <meta name="ktv-base-path" content="__KTV_BASE_PATH__">
+  <title>吧台管理 · 大猿的小屋深夜 Bar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%234b282b'/%3E%3Cpath d='M10 11h20L20 23V32m-6 0h12' stroke='%23f3efe4' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="__KTV_BASE_PATH__/bar/bar.css">
+  <link rel="stylesheet" href="__KTV_BASE_PATH__/bar-alerts.css">
+  <script src="__KTV_BASE_PATH__/bar-alerts.js" defer></script>
+  <script src="__KTV_BASE_PATH__/bar/bar.js" defer></script>
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <a class="bar-brand" href="__KTV_BASE_PATH__/bar/" aria-label="深夜 Bar 酒单">
+      <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M3 4h26L16 19v13M9 32h14M6 8h20"/></svg>
+      <span>大猿的小屋<small>THE LATE NIGHT BAR</small></span>
+    </a>
+    <nav class="header-links" aria-label="页面导航">
+      <a class="quiet-link ktv-return" href="__KTV_BASE_PATH__/">返回 KTV <span aria-hidden="true">↗</span></a>
+      <a id="adminLink" class="quiet-link" href="__KTV_BASE_PATH__/bar/admin/" hidden>吧台管理</a>
+      <a class="quiet-link" href="__KTV_BASE_PATH__/bar/">查看酒单</a>
+      <button id="accountOpen" class="account-button" type="button" aria-controls="accountDialog">登录</button>
+    </nav>
+  </header>  <main id="main" class="admin-main">
+    <section class="admin-hero"><div><span class="eyebrow">BEHIND THE BAR</span><h1>吧台管理</h1><p>每一份心意，都安排妥当。</p></div><div class="admin-live"><span></span>点单动态</div></section>
+    <section id="adminGate" class="empty-card admin-gate"><h2>正在确认管理权限…</h2><p>吧台订单只对管理员开放。</p><button id="adminLogin" class="primary-button" type="button">查看登录</button></section>
+    <section id="adminWorkspace" hidden aria-label="点单管理">
+      <div id="adminCounts" class="admin-counts"></div>
+      <div class="admin-toolbar"><div id="adminFilters" class="category-tabs" role="group" aria-label="订单状态筛选"></div><button id="adminRefresh" class="secondary-button" type="button">刷新订单</button></div>
+      <div class="admin-status-row"><p id="adminStatus" class="status-message" role="status" aria-live="polite"></p><span id="adminUpdated" class="updated-label"></span></div>
+      <div id="adminOrders" class="admin-order-grid"></div>
+      <button id="adminMore" class="secondary-button more-button" type="button" hidden>加载更多订单</button>
+    </section>
+  </main>
+  <footer class="site-footer"><span>自家吧台 · 不对外营业</span><span>慢慢喝，尽兴唱。</span></footer>
+  <dialog id="accountDialog" class="modal account-modal" aria-labelledby="accountTitle">
+    <div class="modal-heading"><div><span class="eyebrow">YOUR SEAT AT THE BAR</span><h2 id="accountTitle">登录后，点一杯喜欢的</h2></div><button type="button" class="close-button" data-close="accountDialog" aria-label="关闭登录窗口">×</button></div>
+    <p id="accountDescription">与 KTV 共用 Google 登录，酒单无需登录即可查看。</p>
+    <p id="accountIdentity" class="account-identity" hidden></p>
+    <div id="googleButton" class="google-button"></div>
+    <button id="loginPrepare" type="button" class="primary-button">准备 Google 登录</button>
+    <button id="logoutButton" type="button" class="secondary-button" hidden>退出登录</button>
+    <p id="accountStatus" class="status-message" role="status" aria-live="polite"></p>
+    <a class="privacy-link" href="__KTV_BASE_PATH__/privacy.html" target="_blank" rel="noopener">隐私与数据说明 ↗</a>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+

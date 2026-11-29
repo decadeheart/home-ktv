@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101412">
+  <title>大猿的小屋 · 家庭 KTV 歌词</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23101412'/%3E%3Cpath d='M11 22v-4m6 11V11m6 15V14m6 8v-4' stroke='%23c5f2b7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="bar-alerts.css">
+  <link rel="stylesheet" href="fullscreen-cursor.css">
+  <script src="mv-player.js" defer></script>
+  <script src="backgrounds.js" defer></script>
+  <script src="bar-alerts.js" defer></script>
+  <script src="fullscreen-cursor.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="ambientBackdrop" class="ambient-backdrop" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+
+  <div class="app-shell" id="appShell">
+  <div id="relatedVideoPanel" class="related-video-panel" aria-hidden="true" hidden><div id="relatedVideoMedia"></div></div>
+    <div id="mvBackdrop" class="mv-backdrop" aria-hidden="true" hidden><div id="mvMedia" class="mv-media"></div></div>
+    <header class="topbar" id="homeTopbar">
+      <a class="brand" href="./" aria-label="大猿的小屋首页">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 19v-6m7 13V6m8 17V9m7 10v-6"/></svg>
+        <span>大猿的小屋<span class="brand-caption">KTV LYRICS</span></span>
+      </a>
+      <div class="home-main-actions">
+        <a class="bar-open-link" href="bar/" aria-label="前往深夜 Bar 点单"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14l-7 8v6m-4 0h8"/></svg><span>深夜 Bar</span></a>
+        <button class="interaction-open-button" id="interactionOpen" type="button" aria-controls="interactionPanel" aria-expanded="false"><span aria-hidden="true">❀</span>送花 / 祝福<span id="giftPendingBadge" class="gift-pending-badge" hidden></span></button>
+        <div class="song-header-controls"><button class="song-open-button" id="songPanelOpen" aria-label="打开点歌与共享歌单" aria-controls="songPanel" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14V5l9-2v9M7 8l9-2"/><ellipse cx="4.5" cy="15" rx="2.5" ry="2"/><ellipse cx="13.5" cy="13" rx="2.5" ry="2"/></svg><span>点歌</span><span id="songQueueBadge" class="song-queue-badge" hidden>0</span></button></div>
+      </div>
+      <div class="topbar-actions">
+        <span id="connectionBadge" class="connection-badge" role="status"><i></i><span id="connectionLabel">连接中</span></span>
+        <button class="icon-button" id="settingsOpen" aria-label="打开歌词与同步设置" aria-controls="settingsPanel" aria-expanded="false" title="歌词与同步设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+        </button>
+        <button class="icon-button" id="fullscreenButton" aria-label="进入全屏" title="全屏 · F">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="track-heading" aria-label="当前歌曲">
+        <div class="playback-status" role="status" hidden><span id="playbackLabel">已暂停</span></div>
+        <h1 id="trackTitle">让歌声留在此刻</h1>
+        <p id="trackArtist">在手机上播放，歌词会出现在这里</p>
+        <div id="nextSingerReminder" class="next-singer-reminder" role="status" aria-atomic="true" hidden>
+          <span class="next-singer-label">准备接麦</span>
+          <div class="next-singer-copy"><span class="next-singer-prefix">下一首</span><strong id="nextSingerTitle"></strong><span id="nextSingerName" class="next-singer-name"></span></div>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" hidden><span id="noticeText"></span><button id="reconnectButton" class="text-button" type="button">重新连接</button></div>
+
+      <section class="lyrics-stage" id="lyricsStage" aria-label="同步歌词">
+        <p id="plainLyricsNotice" class="plain-lyrics-notice" hidden>文本歌词 · 无时间轴，请手动滚动</p>
+        <div class="lyric-viewport" id="lyricViewport" hidden><div class="lyric-list" id="lyricList"></div></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-symbol" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <h2 id="emptyTitle">等待音乐响起</h2>
+          <p id="emptyDescription">在小米手机打开网易云音乐「随心唱」<br>手机继续连接蓝牙音箱，麦克风照常使用</p>
+          <button class="subtle-button" id="emptyAction" type="button">歌词与连接设置 <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="sr-only" id="accessibleLyric" aria-live="off"></p>
+      </section>
+    </main>
+
+    <footer class="player-footer" id="homeFooter">
+      <div class="timeline" aria-label="歌曲进度"><span id="elapsedTime">—:—</span><div id="progressTrack" class="progress-track" role="progressbar" aria-label="播放进度（在手机控制）" aria-valuemin="0" aria-valuemax="100"><div id="progressFill" class="progress-fill"></div></div><span id="durationTime">—:—</span></div>
+      <div class="phone-playback-controls" aria-label="手机播放控制">
+        <div class="phone-playback-actions">
+        <button id="phonePlaybackButton" class="phone-playback-button" type="button" aria-describedby="phonePlaybackStatus" disabled>
+          <svg id="phonePauseIcon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12"/></svg>
+          <svg id="phoneResumeIcon" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="m6 3 10 7-10 7V3Z"/></svg>
+          <span id="phonePlaybackLabel">暂停 / 继续</span>
+        </button>
+        <button id="homeNextButton" class="home-next-button" type="button" title="正在连接歌词服务…" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 4 8 6-8 6V4Z"/><path d="M16 4v12"/></svg><span id="homeNextLabel">切下一首</span></button>
+        </div>
+        <p id="phonePlaybackStatus" class="phone-playback-status" role="status" aria-live="polite" aria-atomic="true">正在连接歌词服务…</p>
+      </div>
+      <div class="footer-row">
+        <div class="source-label"><span class="small-dot"></span><span id="lyricMode">等待歌词</span><span class="source-divider">/</span><span id="syncLabel">等待连接</span></div>
+        <div class="offset-controls" aria-label="全局歌词时间校准">
+          <button class="offset-button" id="globalLater" aria-label="歌词延后 100 毫秒" title="歌词延后 100 毫秒 · ←"><span aria-hidden="true">−</span></button>
+          <button class="offset-readout" id="offsetReadout" title="打开时间校准">偏移 <strong id="totalOffset">0 ms</strong></button>
+          <button class="offset-button" id="globalEarlier" aria-label="歌词提前 100 毫秒" title="歌词提前 100 毫秒 · →"><span aria-hidden="true">+</span></button>
+        </div>
+        <span class="audio-note"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 15h4"/></svg>音频由手机播放</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="interactionDisplay" class="interaction-display" aria-hidden="true"></div>
+  <div id="giftDisplay" class="gift-display" aria-hidden="true"></div>
+
+  <div class="panel-backdrop" id="panelBackdrop" hidden></div>
+  <aside id="interactionPanel" class="interaction-panel" role="dialog" aria-modal="true" aria-labelledby="interactionTitle" hidden>
+    <div class="interaction-heading"><div><span class="eyebrow">A LITTLE CHEER</span><h2 id="interactionTitle">给歌声一点回应</h2></div><button id="interactionClose" class="icon-button" type="button" aria-label="关闭送花与祝福"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="interaction-content">
+      <p class="interaction-intro">免费送花与祝福，昵称会随心意短暂显示在屏幕上。</p>
+      <div id="interactionLoginGate" class="interaction-login-gate" hidden><p id="interactionLoginMessage"></p><button id="interactionLogin" class="text-button" type="button">前往 Google 登录 ↗</button></div>
+      <button id="sendFlower" class="send-flower-button" type="button" disabled><span aria-hidden="true">🌷</span><span>免费送一朵<small>为这一刻的歌声鼓掌</small></span><span aria-hidden="true">↗</span></button>
+      <form id="blessingForm" class="blessing-form"><label for="blessingText">留一句祝福</label><textarea id="blessingText" rows="3" maxlength="120" placeholder="唱得真好，下一首也想听！" aria-describedby="blessingCount" disabled></textarea><div class="blessing-presets"><button type="button" data-blessing="唱得真好！">唱得真好！</button><button type="button" data-blessing="这首歌送给你">这首歌送给你</button><button type="button" data-blessing="今晚一起开心唱">今晚一起开心唱</button></div><div class="blessing-submit-row"><span id="blessingCount">0 / 60 字</span><button id="sendBlessing" class="primary-button" type="submit" disabled>发送祝福</button></div></form>
+      <p id="interactionStatus" class="interaction-status" role="status" aria-live="polite"></p>
+      <section class="gift-section" aria-labelledby="giftTitle">
+        <div class="gift-section-heading"><h3 id="giftTitle">特别的心意</h3><span>管理员确认后展示</span></div>
+        <div class="gift-options">
+          <article class="gift-option gift-option-rocket"><span class="gift-option-icon" aria-hidden="true">🚀</span><h4>火箭</h4><p>一杯解锁</p><button id="requestRocket" class="gift-request-button" type="button" disabled>申请解锁</button></article>
+          <article class="gift-option gift-option-carnival"><span class="gift-option-icon" aria-hidden="true">👑</span><h4>嘉年华</h4><p>三杯解锁</p><button id="requestCarnival" class="gift-request-button" type="button" disabled>申请解锁</button></article>
+        </div>
+        <p class="gift-voluntary-note">自愿参与，是否达成由管理员确认；可选择无酒精饮品。</p>
+        <p id="giftStatus" class="interaction-status" role="status" aria-live="polite"></p>
+        <div id="myGifts" class="my-gifts" hidden><div class="gift-section-heading"><h4>我的申请</h4><button id="giftRefresh" class="text-button" type="button">刷新</button></div><div id="myGiftList" class="gift-request-list"></div></div>
+      </section>
+      <section id="giftAdminSection" class="gift-admin-section" aria-labelledby="giftAdminTitle" tabindex="-1" hidden><div class="gift-section-heading"><h3 id="giftAdminTitle">礼物审批</h3><span id="giftPendingCount"></span></div><p class="gift-admin-note">确认线下达成后再批准。批准会在所有观看页面展示礼物。</p><div id="giftAdminList" class="gift-request-list"></div></section>
+      <label class="interaction-preference"><span>显示弹幕与礼物<small>只影响这台设备</small></span><input id="showInteractions" type="checkbox" checked></label>
+      <p class="interaction-footnote">仅为免费互动，不涉及付费。<a href="privacy.html" target="_blank" rel="noopener">隐私说明 ↗</a></p>
+    </div>
+  </aside>
+  <aside class="settings-panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2 id="panelTitle">歌词与同步</h2></div><button class="icon-button" id="settingsClose" aria-label="关闭设置"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="panel-content">
+      <section class="settings-section pure-lyrics-setting"><div class="setting-row"><div><label for="pureLyricsToggle">纯歌词模式</label><p>闲置约 6 秒收起控件，轻触或移动鼠标唤醒</p></div><input id="pureLyricsToggle" type="checkbox" checked></div><p class="helper-text">只记在这台设备。歌词、接麦提醒和礼物照常显示。</p></section>
+      <section class="settings-section mv-settings"><div class="setting-row"><div><label for="mvToggle">静音视频 / 动态背景</label><p>只播放画面，声音仍由手机播放</p></div><input id="mvToggle" type="checkbox"></div><p id="mvStatus" class="helper-text" role="status">正在准备 MV 背景…</p><button id="mvRetry" class="text-button" type="button" hidden>重试 MV ↗</button><label for="backgroundChoice">背景选择</label><select id="backgroundChoice"><option value="auto">自动选择</option><option value="ambient">动态氛围背景</option></select><p id="backgroundStatus" class="helper-text"></p><a id="relatedVideoSource" class="text-button video-source-link" target="_blank" rel="noopener" hidden>查看视频来源</a><button id="backgroundSkip" class="text-button" type="button">换一个背景</button><p class="mv-settings-note">找不到 MV 时，会按歌词意象寻找空镜。背景选择会同步给所有设备，大家都可以挑选；切歌后恢复自动选择。视频开关只影响这台设备。手机和电脑默认开启；省流量或减少动态效果模式下可手动开启。MV 的片头或剪辑可能与歌曲略有不同。</p></section>
+      <div id="settingsAccountGate" class="account-gate" hidden><p id="settingsAccountMessage"></p><button id="settingsAccountOpen" class="text-button" type="button">查看登录</button></div>
+      <section class="settings-section">
+        <div class="section-heading"><h3>时间校准</h3><button id="offsetReset" class="text-button">全部重置</button></div>
+        <p class="section-description">歌词太慢就提前，歌词太快就延后。正值代表提前显示。</p>
+        <div class="setting-row"><div><label for="globalOffsetInput">全局偏移</label><p>适用于每一首歌</p></div><div class="number-control"><input id="globalOffsetInput" type="number" step="100" min="-60000" max="60000" value="0" inputmode="numeric"><span>ms</span></div></div>
+        <div class="setting-row"><div><label for="trackOffsetInput">当前歌曲偏移</label><p>单独记住这首歌的校准</p></div><div class="number-control"><input id="trackOffsetInput" type="number" step="100" min="-60000" max="60000" value="0" inputmode="numeric" disabled><span>ms</span></div></div>
+        <p class="helper-text">键盘 ← 延后 100 ms · → 提前 100 ms</p>
+      </section>
+
+      <section class="settings-section">
+        <div class="section-heading"><h3>选择歌词</h3><span id="lyricsFormat" class="tiny-tag">未加载</span></div>
+        <p class="section-description">自动匹配不合适时，搜索其他版本，或导入本地歌词。</p>
+        <form id="searchForm" class="search-form"><label class="sr-only" for="lyricQuery">搜索歌名或歌手</label><input id="lyricQuery" type="search" placeholder="歌名 / 歌手 / 版本" autocomplete="off"><button class="primary-button" id="searchButton" type="submit">搜索</button></form>
+        <div id="searchStatus" class="helper-text" role="status"></div>
+        <div id="candidateList" class="candidate-list"></div>
+        <label class="import-button" for="lyricFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M4 15v5h16v-5"/></svg><span>导入 LRC / YRC 文件</span><input id="lyricFile" type="file" accept=".lrc,.yrc,text/plain" aria-label="导入本地 LRC 或 YRC 歌词文件"></label>
+        <p id="lyricsSource" class="helper-text breakable">歌词来源会显示在这里</p>
+        <p id="lyricsWarnings" class="helper-text warning-text breakable" role="status" hidden></p>
+      </section>
+
+      <section class="settings-section connection-section">
+        <div class="section-heading"><h3>设备连接</h3><button id="panelReconnect" class="text-button">重新连接</button></div>
+        <div class="connection-detail"><span>手机</span><span id="deviceName" class="breakable">等待连接</span></div>
+        <div class="connection-detail"><span>状态</span><span id="deviceStatus">正在连接本地服务</span></div>
+        <p id="connectionMessage" class="helper-text breakable">请保持手机与 Mac 在同一 Wi-Fi 下，并开启无线调试。</p>
+        <p class="privacy-note">网页点歌在手机网易云播放。伴奏和麦克风继续由手机、音箱处理。</p>
+        <div id="cloudAccess" class="cloud-access" hidden><p>云端显示 · 由本地采集端提供播放进度</p><button id="logoutButton" class="text-button" type="button">退出访问</button></div>
+      </section>
+      <div id="actionError" class="action-error" role="alert" hidden></div>
+    </div>
+    <div class="panel-bottom">让每一句歌词，跟上你的歌声。<span>大猿的小屋</span></div>
+  </aside>
+  <aside class="settings-panel song-panel" id="songPanel" role="dialog" aria-modal="true" aria-labelledby="songPanelTitle" hidden>
+    <div class="panel-heading"><div><span class="eyebrow">ONE MORE SONG</span><h2 id="songPanelTitle">下一首，唱什么？</h2></div><button class="icon-button" id="songPanelClose" aria-label="关闭点歌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="song-panel-intro"><p>点歌在手机网易云播放</p><span id="songAvailability" class="song-availability">正在连接手机…</span></div>
+    <div id="songCommandStatus" class="song-command-status" role="status" aria-live="polite" hidden><span class="command-dot" aria-hidden="true"></span><div><strong id="songCommandTitle"></strong><p id="songCommandMessage"></p></div></div>
+    <div class="song-tabs" role="tablist" aria-label="点歌页面"><button id="songSearchTab" class="song-tab is-selected" role="tab" aria-selected="true" aria-controls="songSearchView">找歌</button><button id="songQueueTab" class="song-tab" role="tab" aria-selected="false" aria-controls="songQueueView" tabindex="-1">已点歌单 <span id="songQueueCount">0</span></button><button id="playbackHistoryTab" class="song-tab" role="tab" aria-selected="false" aria-controls="playbackHistoryView" tabindex="-1">播放历史</button><button id="songHistoryTab" class="song-tab" role="tab" aria-selected="false" aria-controls="songHistoryView" tabindex="-1" hidden>我的点歌</button></div>
+    <div class="panel-content song-panel-content">
+      <section class="random-song-card" aria-labelledby="randomSongTitle">
+        <div class="random-song-heading"><div><h3 id="randomSongTitle">不知道唱什么？</h3><p>从播放历史里，抽一首熟悉的歌。</p></div><button id="randomSongPick" class="random-song-pick" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 7h16M8 13l-4 4 4 4m12-4H4"/></svg><span id="randomSongPickLabel">随机选一首</span></button></div>
+        <p id="randomSongStatus" class="random-song-status" role="status" aria-live="polite" hidden></p>
+        <article id="randomSongResult" class="random-song-result" aria-label="随机抽选结果" hidden><div id="randomSongDetails"></div><div class="random-song-actions"><button id="randomSongChoose" class="song-play-button" type="button">就唱这首 · 加入歌单</button></div></article>
+      </section>
+      <section id="performanceEditor" class="performance-editor" aria-labelledby="performanceHeading" hidden>
+        <div class="performance-editor-heading"><div><span class="eyebrow">这一首，留给谁</span><h3 id="performanceHeading">演唱 / 祝福</h3></div><button id="performanceClose" class="text-button" type="button">收起</button></div>
+        <p id="performanceSongTitle" class="performance-song-title"></p>
+        <form id="performanceForm">
+          <div class="performance-singers"><label>演唱人<input id="performanceSingerOne" autocomplete="off" maxlength="64" placeholder="留空由自己演唱"></label><label>合唱搭档 <small>可选</small><input id="performanceSingerTwo" autocomplete="off" maxlength="64" placeholder="第二位演唱人"></label></div>
+          <label class="performance-dedication-label" for="performanceDedication">随歌祝福 <span id="performanceCount">0 / 60 字</span></label><textarea id="performanceDedication" rows="3" maxlength="120" placeholder="送给朋友的一句话，歌曲开始后在公屏显示"></textarea>
+          <p class="performance-note">昵称与祝福会公开显示。点歌人仍是你的登录账号，请勿填写私人信息。</p>
+          <p id="performanceStatus" class="performance-status" role="status"></p>
+          <div class="performance-actions"><button id="performanceAdd" class="song-add-button" type="submit">加入歌单</button><button id="performancePlay" class="song-play-button" type="button">立即播放</button></div>
+        </form>
+      </section>
+      <section id="accountCard" class="account-card" aria-labelledby="accountTitle" hidden>
+        <div class="account-heading"><div><h3 id="accountTitle">登录后，点一首喜欢的歌</h3><p id="accountDescription">歌词与大家的歌单始终可以观看。</p></div><button id="accountLogout" class="text-button" type="button" hidden>退出登录</button></div>
+        <p id="accountEmail" class="account-email" hidden></p>
+        <div id="googleButton" class="google-button" hidden></div>
+        <button id="accountRetry" class="text-button" type="button" hidden>重新准备 Google 登录</button>
+        <p id="accountStatus" class="account-status" role="status" aria-live="polite"></p>
+        <a class="account-privacy-link" href="privacy.html" target="_blank" rel="noopener">隐私与数据说明 ↗</a>
+      </section>
+      <section class="auto-next-card" id="autoNextCard" aria-labelledby="autoNextTitle">
+        <div class="auto-next-heading"><div><h3 id="autoNextTitle">自动接唱 <span id="autoNextLabel">未启用</span></h3><p>歌单由网页管理，开启后唱完按顺序接下一首。</p></div><button id="autoNextToggle" class="auto-next-toggle" type="button" role="switch" aria-checked="false" aria-label="自动接唱" aria-describedby="autoNextStatus" disabled><span aria-hidden="true"></span></button></div>
+        <p id="autoNextStatus" class="auto-next-status" role="status" aria-live="polite">未启用，准备好再手动切下一首。</p>
+        <button id="autoNextRetry" class="text-button" type="button" hidden>重新开启自动接唱</button>
+      </section>
+      <section id="songSearchView" class="song-view" role="tabpanel" aria-labelledby="songSearchTab">
+        <form id="songSearchForm" class="search-form song-search-form"><label class="sr-only" for="songQuery">搜索要播放的歌名或歌手</label><input id="songQuery" type="search" placeholder="搜索歌名或歌手" autocomplete="off" maxlength="200" enterkeyhint="search" required><button class="primary-button" id="songSearchButton" type="submit">搜索</button></form>
+        <p id="songSearchStatus" class="song-search-status" role="status">找到喜欢的歌，立即播放或加入歌单。</p>
+        <div id="songSearchResults" class="song-list"></div>
+      </section>
+      <section id="songQueueView" class="song-view" role="tabpanel" aria-labelledby="songQueueTab" hidden>
+        <div class="song-queue-heading"><h3>大家的歌单</h3><span>第一首就是下一首</span></div>
+        <div id="songQueueList" class="song-list"></div>
+        <div id="songQueueEmpty" class="song-queue-empty"><span aria-hidden="true">♪</span><h3>把下一首留给喜欢的歌</h3><p>搜索歌曲加入歌单，大家都能看到。</p><button id="songGoSearch" class="subtle-button" type="button">去找一首歌 ↗</button></div>
+      </section>
+      <section id="songHistoryView" class="song-view" role="tabpanel" aria-labelledby="songHistoryTab" hidden><div class="song-queue-heading"><h3>我的点歌</h3><button id="songHistoryRefresh" class="text-button" type="button">刷新</button></div><p id="songHistoryStatus" class="song-search-status" role="status"></p><div id="songHistoryList" class="song-list"></div></section>
+      <section id="playbackHistoryView" class="song-view" role="tabpanel" aria-labelledby="playbackHistoryTab" hidden>
+        <div class="song-queue-heading"><h3>最近播放过的歌</h3><button id="playbackHistoryRefresh" class="text-button" type="button">刷新</button></div>
+        <p class="playback-history-note">手机实际播放过的歌，最近播放的排在前面；同一首合并显示。</p>
+        <details class="playback-history-scope"><summary>记录范围</summary><p>仅包含服务接入以来可恢复的记录及之后的播放，并非网易云账号的全部历史。</p></details>
+        <button id="playbackHistoryLogin" class="playback-history-login text-button" type="button" hidden>登录后可再次点歌 ↗</button>
+        <form id="playbackHistoryForm" class="search-form"><label for="playbackHistoryQuery" class="sr-only">搜索播放历史</label><input id="playbackHistoryQuery" type="search" placeholder="在播放历史中找歌名 / 歌手" autocomplete="off" maxlength="200"><button id="playbackHistorySearch" class="primary-button" type="submit">搜索</button></form>
+        <p id="playbackHistoryStatus" class="song-search-status" role="status"></p>
+        <div id="playbackHistoryList" class="song-list"></div>
+        <button id="playbackHistoryMore" class="playback-history-more" type="button" hidden>加载更多</button>
+      </section>
+      <div id="songActionError" class="action-error" role="alert" hidden></div>
+    </div>
+    <div class="song-panel-footer"><div><span id="songNextHint">歌单还没有歌曲</span><p id="songNextDescription">不自动切歌，准备好再点下一首。</p></div><button id="songNextButton" class="primary-button song-next-button" type="button" disabled><span>切下一首</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 4 8 6-8 6V4Z"/><path d="M16 4v12"/></svg></button></div>
+  </aside>
+  <div id="loginOverlay" class="login-overlay" hidden>
+    <section class="login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-describedby="loginDescription">
+      <div class="login-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 19v-6m7 13V6m8 17V9m7 10v-6"/></svg></div>
+      <span class="eyebrow">大猿的小屋 · PRIVATE KTV</span>
+      <h2 id="loginTitle">让歌词跟你一起走</h2>
+      <p id="loginDescription">输入访问码，连接你的私人歌词页面。</p>
+      <form id="loginForm" class="login-form">
+        <label for="accessCode">访问码</label>
+        <input id="accessCode" name="access-code" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="none" placeholder="输入歌词页面的访问码" required>
+        <button id="loginButton" class="primary-button" type="submit">连接歌词</button>
+      </form>
+      <p id="loginStatus" class="login-status" role="status"></p>
+      <p class="login-note">在这台电脑显示歌词，伴奏与麦克风仍由手机和音箱处理。</p>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

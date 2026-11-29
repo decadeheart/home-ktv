@@ -1,0 +1,7 @@
+/* Applied only by fullscreen-cursor.js while the Fullscreen API is active. */
+html.ktv-cursor-idle,
+html.ktv-cursor-idle *,
+html.ktv-cursor-idle *::before,
+html.ktv-cursor-idle *::after {
+  cursor: none !important;
+}

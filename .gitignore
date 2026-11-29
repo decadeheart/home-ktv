@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+# 运行数据和所有密钥都在 data/，不要提交
+data/
+*.token
+*.sqlite3
+*.zip
